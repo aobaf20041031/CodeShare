@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>検索結果</title>
+</head>
+<body>
+  <h1>「{{ query }}」の検索結果</h1>
+
+  <ul>
+    {% for code in codes %}
+      <li>
+        <a href="/detail/{{ code._id }}"><strong>{{ code.title }}</strong></a>（{{ code.language }}）<br>
+        作成者: {{ code.author }}<br>
+        {{ code.desc }}
+      </li>
+    {% else %}
+      <li>該当するコードが見つかりませんでした。</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="/">トップに戻る</a></p>
+</body>
+</html>

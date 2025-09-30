@@ -1,0 +1,20 @@
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>コード共有アプリ - Register</title>
+</head>
+<h1>コード共有アプリ - 新規登録</h1>
+<p>本ページのパスワードは暗号化等の処理をされずにデータベースに保存されます。</p>
+<nav class="center">
+    <form method="POST">
+        <input type="text" name="username" placeholder="ユーザ名" required>
+        <input type="password" name="password" placeholder="パスワード" required>
+        <button type="submit">登録</button>
+    </form>
+    <a href="/login">ログイン</a>
+</nav>
+{% if error %}
+    <script>
+        alert("{{ error }}");
+    </script>
+{% endif %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="ja">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/monokai.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .CodeMirror {
+      height: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<h1>コード共有アプリ</h1>
+<p><a href="/">トップに戻る</a></p>
+<h2>{{ title }} - {{ language }}</h2>
+<p>{{ desc }}（作成者：{{ author }}、最終更新：{{ time }}）</p>
+
+<form action="/save" method="POST">
+  <input type="hidden" name="id" value="{{ id if id else '' }}">
+  <input type="hidden" name="title" value="{{ title }}">
+  <input type="hidden" name="desc" value="{{ desc }}">
+  <input type="hidden" name="language" value="{{ language }}">
+  <input type="hidden" name="author" value="{{ author }}">
+  <input type="hidden" name="time" value="{{ time }}">
+  <textarea id="code" name="program" translate="no">{{ program }}</textarea>
+  <br>
+  <button type="submit">保存する</button>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/ruby/ruby.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/java/java.min.js"></script>
+
+<script>
+  const modeMap = {
+    javascript: "javascript",
+    python: "python",
+    html: "htmlmixed",
+    ruby: "ruby",
+    java: "text/x-java",
+    c: "text/x-csrc"
+  };
+
+  CodeMirror.fromTextArea(document.getElementById("code"), {
+    mode: modeMap["{{ language }}"] || "{{ language }}",
+    lineNumbers: true,
+    theme: "monokai"
+  });
+</script>
+
+</body>
+</html>

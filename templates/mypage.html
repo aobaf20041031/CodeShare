@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang=”ja”>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Language" content="ja">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ user }}のマイページ</title>
+</head>
+<p><a href="/">トップに戻る</a></p>
+<body>
+    <h2>新しくコードを作成</h2>
+    <nav class="center">
+        <form action="{{ url_for('new_code') }}" method="POST">
+            <label>タイトル: <input type="text" name="title" required></label>
+            <label>説明: <input type="text" name="desc" required></label>
+            <label>言語:
+                <select name="language" required>
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="html">HTML</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="java">Java</option>
+                    <option value="c">C</option>
+                </select>
+            </label><br>
+            <button type="submit">新規作成</button>
+        </form>
+    </nav>
+    <h2>登録済みのコード</h2>
+    <ul>
+        {% for code in codes %}
+            <li>
+                <strong>{{ code.title }}</strong>（{{ code.language }}）- {{ code.desc }}
+                 <br><a href="/edit/{{ code._id }}">編集</a>
+                 - <a href="/delete/{{ code._id }}" onclick="return confirm('本当に削除しますか？');">削除</a>
+            </li>
+        {% else %}
+            <li>まだコードは登録されていません。</li>
+        {% endfor %}
+    </ul>
+
+    <h2>お気に入り登録したコード</h2>
+    {% if fav_codes %}
+        <ul>
+        {% for code in fav_codes %}
+        <li>
+            <a href="{{ url_for('detail', id=code._id) }}">
+            {{ code.title }} - {{ code.language }}
+            </a>
+            （作成者: {{ code.author }} / {{ code.time }}）
+        </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>お気に入り登録したコードはまだありません。</p>
+    {% endif %}
+</body>
+</html>
